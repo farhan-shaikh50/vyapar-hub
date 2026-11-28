@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { api } from "../../api";
 import { ToastContainer, toast } from "./Toast";
 import { INDIAN_STATES, INDIA_STATES_AND_CITIES } from "../../data/indiaLocations";
-import { OtpVerificationModal } from "./OtpVerificationModal";
 import "./AdminListings.css";
 
 export const AdminListings = () => {
@@ -23,12 +22,6 @@ export const AdminListings = () => {
     const [businessHighlights, setBusinessHighlights] = useState("");
     const [businessAction, setBusinessAction] = useState("Contact Shop");
     const [editingListingId, setEditingListingId] = useState(null);
-
-    // OTP verification state for business mobile
-    const [showOtpModal, setShowOtpModal] = useState(false);
-    const [otpDevCode, setOtpDevCode] = useState("");
-    const [pendingListingPayload, setPendingListingPayload] = useState(null);
-    const [pendingCategoryNames, setPendingCategoryNames] = useState([]);
 
     const [categories, setCategories] = useState([]);
     const [businessListings, setBusinessListings] = useState([]);
@@ -423,39 +416,14 @@ export const AdminListings = () => {
             return;
         }
 
-        // New listing: Trigger OTP verification to ensure genuine business mobile number
+        // New listing: Save directly without OTP verification
         try {
-            toast.info(`Sending OTP to +91 ${rawDigits}...`);
-            const res = await api.sendOtp(rawDigits, "listing");
-            if (res.dev_otp) {
-                setOtpDevCode(res.dev_otp);
-            }
-            setPendingListingPayload(vendorData);
-            setPendingCategoryNames(selectedCategoryNames);
-            setShowOtpModal(true);
-        } catch (err) {
-            toast.error(err.message || "Failed to send verification OTP");
-        }
-    };
-
-    // Callback when OTP is confirmed in OtpVerificationModal
-    const handleOtpVerified = async (enteredOtp) => {
-        if (!pendingListingPayload) return;
-        try {
-            // Submit new business listing with OTP
-            const savedListing = await api.createListing({
-                ...pendingListingPayload,
-                otp: enteredOtp,
-            });
-
+            const savedListing = await api.createListing(vendorData);
             setBusinessListings([savedListing, ...businessListings]);
-            toast.success(`Business Listed Successfully! (${pendingCategoryNames.join(", ")})`);
-            setShowOtpModal(false);
-            setPendingListingPayload(null);
-            setPendingCategoryNames([]);
+            toast.success(`Business Listed Successfully! (${selectedCategoryNames.join(", ")})`);
             resetListingForm();
         } catch (err) {
-            throw err;
+            toast.error(err.message || "Failed to save business listing");
         }
     };
 
@@ -897,21 +865,6 @@ export const AdminListings = () => {
                 </div>
             )}
 
-            <OtpVerificationModal
-                isOpen={showOtpModal}
-                phone={pendingListingPayload?.phone || businessMoNumber}
-                purpose="listing"
-                title="Verify Business Mobile Number"
-                subtitle="Please enter the 6-digit verification code sent to the business owner to confirm this listing."
-                submitButtonLabel="Verify & Add Listing"
-                initialDevOtp={otpDevCode}
-                onVerified={handleOtpVerified}
-                onClose={() => {
-                    setShowOtpModal(false);
-                    setPendingListingPayload(null);
-                    setPendingCategoryNames([]);
-                }}
-            />
         </section>
     );
 };

@@ -618,13 +618,6 @@ def create_listing():
     if not name or not phone:
         return jsonify({"error": "Business name and phone number are required"}), 400
 
-    otp = sanitize_str(data.get("otp") or "", 10)
-    if otp:
-        ok, msg = verify_otp_code(phone, otp, purpose="listing")
-        if not ok and not is_phone_verified(phone, purpose="listing"):
-            return jsonify({"error": msg}), 400
-        consume_phone_verification(phone, purpose="listing")
-
     listing_id           = sanitize_str(data.get("id") or f"listing-{int(datetime.now().timestamp() * 1000)}")
     busns_name           = sanitize_str(data.get("busnsName") or name)
     owner                = sanitize_str(data.get("owner") or data.get("businessOwnerName") or "Shop Owner")
