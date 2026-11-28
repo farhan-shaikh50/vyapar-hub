@@ -340,3 +340,219 @@
 .ownerProductImg.has-preview:hover {
     transform: scale(1.03);
 }
+
+/* ============================================================
+   RESPONSIVE — ImageLightboxModal
+   Mobile: 320px–480px | Tablet: 481px–768px | Desktop: 1025px+
+   ============================================================ */
+
+/* ---- Mobile (320px – 480px) ---- */
+@media (max-width: 480px) {
+    .image-lightbox-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .image-lightbox-modal {
+        max-width: 100%;
+        width: 100%;
+        max-height: 100dvh;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+    }
+
+    /* Header */
+    .lightbox-header {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .lightbox-title {
+        font-size: 0.95rem;
+    }
+
+    .lightbox-meta {
+        font-size: 0.75rem;
+    }
+
+    .lightbox-counter {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+    }
+
+    /* Make close button bigger for touch */
+    .lightbox-close-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Stage */
+    .lightbox-stage {
+        min-height: 240px;
+        max-height: 50dvh;
+        padding: 0.5rem;
+    }
+
+    .lightbox-main-image {
+        max-height: 48dvh;
+        border-radius: 8px;
+    }
+
+    /* Navigation buttons — larger touch targets */
+    .lightbox-nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .lightbox-nav-btn.prev {
+        left: 8px;
+    }
+
+    .lightbox-nav-btn.next {
+        right: 8px;
+    }
+
+    /* Thumbnails — smaller on mobile */
+    .lightbox-thumbnails-strip {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+
+    .lightbox-thumb-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Footer */
+    .lightbox-footer {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .lightbox-price-tag strong {
+        font-size: 1.1rem;
+    }
+
+    .lightbox-price-label {
+        font-size: 0.78rem;
+    }
+
+    .lightbox-order-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ---- Tablet (481px – 768px) ---- */
+@media (min-width: 481px) and (max-width: 768px) {
+    .image-lightbox-overlay {
+        padding: 0.5rem;
+    }
+
+    .image-lightbox-modal {
+        max-width: 100%;
+        max-height: 96vh;
+        border-radius: 14px;
+    }
+
+    .lightbox-header {
+        padding: 12px 16px;
+    }
+
+    .lightbox-stage {
+        max-height: 55vh;
+    }
+
+    .lightbox-main-image {
+        max-height: 52vh;
+    }
+
+    /* Slightly larger touch targets on tablet */
+    .lightbox-nav-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox-close-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox-footer {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* ---- Desktop (1025px+) ---- */
+@media (min-width: 1025px) {
+    .image-lightbox-modal {
+        max-width: 960px;
+    }
+
+    .lightbox-stage {
+        max-height: 65vh;
+    }
+
+    .lightbox-main-image {
+        max-height: 62vh;
+    }
+}
+
+/* ---- Enhanced Touch-Friendly & Full-Screen Mobile Refinements ---- */
+@media (max-width: 480px) {
+    .lightbox-close-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        touch-action: manipulation;
+    }
+
+    .lightbox-nav-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+        background: rgba(15, 23, 42, 0.85);
+        touch-action: manipulation;
+    }
+
+    .lightbox-stage {
+        flex: 1;
+        min-height: 200px;
+        max-height: none;
+    }
+
+    .lightbox-main-image {
+        max-height: 55dvh;
+    }
+
+    .lightbox-thumbnails-strip {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .lightbox-close-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+        flex-shrink: 0;
+        touch-action: manipulation;
+    }
+
+    .lightbox-nav-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+        touch-action: manipulation;
+    }
+}
+

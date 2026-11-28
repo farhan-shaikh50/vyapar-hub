@@ -3207,3 +3207,1145 @@ h2,p{
 .item-action-pill.search-matched svg {
     color: #d97706;
 }
+
+
+/* ==========================================================================
+   RESPONSIVE ADDITIONS — Full device coverage
+   Mobile-first additions & targeted fixes for 320px → 1024px
+   Added by responsive-pass 2024
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Large Tablet  769px – 1024px
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav {
+        padding: 0.85rem 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .search-item {
+        max-width: 360px;
+    }
+
+    .marketplace-shell {
+        padding: 1rem;
+    }
+
+    .hero-panel {
+        grid-template-columns: 1fr;
+        min-height: 220px;
+    }
+
+    .hero-card {
+        align-self: stretch;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .market-grid {
+        grid-template-columns: 190px minmax(300px, 1fr);
+    }
+
+    .profile-panel {
+        grid-column: 1 / -1;
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .likedShopGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .marketplace-merchant-banner {
+        padding: 2rem 1.75rem;
+    }
+
+    .merchant-banner-content {
+        gap: 1.5rem;
+    }
+
+    .merchant-banner-cta {
+        min-width: 200px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet  481px – 768px
+   -------------------------------------------------------------------------- */
+@media (min-width: 481px) and (max-width: 768px) {
+    .nav {
+        flex-wrap: wrap;
+        padding: 0.75rem;
+        gap: 0.65rem;
+    }
+
+    .web-name {
+        order: 1;
+    }
+
+    .search-item {
+        order: 4;
+        width: 100%;
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .freeListing {
+        order: 2;
+    }
+
+    .logSign,
+    .settingsMenu {
+        order: 3;
+    }
+
+    .marketplace-shell {
+        padding: 0.9rem;
+    }
+
+    .hero-panel {
+        grid-template-columns: 1fr;
+        min-height: 200px;
+        padding: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(1.6rem, 5vw, 2.4rem);
+    }
+
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-rail,
+    .vendor-results,
+    .profile-panel {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        scrollbar-gutter: auto;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .likedShopGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .marketplace-merchant-banner {
+        padding: 1.75rem 1.25rem;
+        border-radius: 14px;
+    }
+
+    .merchant-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .merchant-banner-cta {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .footer-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .slot-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .showcase-direct-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form-actions-split {
+        grid-template-columns: 1fr;
+    }
+
+    .sticky-cart-bar {
+        margin: 1rem -1rem -1rem -1rem;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile  321px – 480px  (refine / supplement existing rules)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    /* Marketplace shell */
+    .marketplace-shell {
+        padding: 0.6rem;
+    }
+
+    /* Hero */
+    .hero-panel {
+        grid-template-columns: 1fr;
+        min-height: 180px;
+        padding: 1rem;
+        border-radius: 6px;
+    }
+
+    .hero-copy h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .hero-copy p {
+        font-size: 0.88rem;
+    }
+
+    .hero-actions {
+        gap: 0.5rem;
+    }
+
+    .hero-actions .primary-action,
+    .hero-actions .secondary-action {
+        width: 100%;
+        font-size: 0.88rem;
+        padding: 0.6rem 0.9rem;
+    }
+
+    /* Category list */
+    .category-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-pill {
+        font-size: 0.85rem;
+        padding: 0.55rem;
+    }
+
+    /* Vendor cards */
+    .vendor-card {
+        grid-template-columns: 60px 1fr;
+        gap: 0.65rem;
+        padding: 0.6rem;
+    }
+
+    .vendor-art {
+        width: 60px;
+        height: 60px;
+    }
+
+    .vendor-title-row strong {
+        font-size: 0.9rem;
+    }
+
+    /* Profile panel */
+    .profile-cover {
+        min-height: 130px;
+    }
+
+    .profile-title h2 {
+        font-size: 1.2rem;
+    }
+
+    .highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Liked shops */
+    .likedShopGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .likedShopsPanel {
+        padding: 0.75rem;
+    }
+
+    /* Merchant banner */
+    .marketplace-merchant-banner {
+        padding: 1.25rem 1rem;
+        border-radius: 12px;
+        margin-top: 2rem;
+    }
+
+    .merchant-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .merchant-banner-text h2 {
+        font-size: 1.3rem;
+    }
+
+    .merchant-banner-text p {
+        font-size: 0.88rem;
+    }
+
+    .merchant-banner-cta {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .merchant-banner-btn-primary,
+    .merchant-banner-btn-secondary {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    /* Footer */
+    .marketplace-footer {
+        padding: 2rem 1rem 1rem;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .footer-top-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .footer-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.65rem;
+    }
+
+    .footer-bottom-badges {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    /* Slot row */
+    .slot-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Service row actions wrap on small screens */
+    .service-row {
+        flex-wrap: wrap;
+        gap: 0.55rem;
+    }
+
+    .service-row-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* Cart modal */
+    .cart-modal-backdrop {
+        padding: 0.75rem 0.5rem;
+        align-items: flex-end;
+    }
+
+    .cart-modal-dialog {
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .cart-modal-header {
+        padding: 1rem;
+    }
+
+    .cart-modal-items {
+        padding: 1rem;
+        max-height: 280px;
+    }
+
+    .cart-checkout-section {
+        padding: 1rem;
+    }
+
+    /* Sticky cart bar */
+    .sticky-cart-bar {
+        margin: 0.75rem -0.75rem -0.75rem -0.75rem;
+        padding: 0.65rem 0.75rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+    }
+
+    .cart-checkout-btn {
+        justify-content: center;
+        width: 100%;
+        font-size: 0.88rem;
+    }
+
+    /* Settings dropdown full-width */
+    .settingsDropdown {
+        width: calc(100vw - 1.2rem);
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    /* Section headings */
+    .section-heading.row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    /* Booking quick dates/slots wrap */
+    .booking-quick-dates,
+    .booking-quick-slots {
+        gap: 0.25rem;
+    }
+
+    .booking-date-pill,
+    .booking-slot-pill {
+        font-size: 0.72rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    /* Showcase direct actions */
+    .showcase-direct-actions {
+        grid-template-columns: 1fr;
+    }
+
+    /* Address grids already handle 1 col at 600px; reinforce */
+    .address-grid-2,
+    .address-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Order form */
+    .order-form-actions-split {
+        grid-template-columns: 1fr;
+    }
+
+    /* Market grid forced single column */
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-rail,
+    .vendor-results,
+    .profile-panel {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        scrollbar-gutter: auto;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Very small mobile  up to 320px
+   -------------------------------------------------------------------------- */
+@media (max-width: 320px) {
+    .nav {
+        padding: 0.5rem;
+        gap: 0.5rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .web-name {
+        font-size: 1.1rem;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .search-item {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .items-input {
+        font-size: 13px;
+        height: 34px;
+    }
+
+    .srch-btn {
+        width: 26px;
+        height: 26px;
+    }
+
+    .listing,
+    .signUp {
+        font-size: 12px;
+        padding: 0.35rem 0.6rem;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .settingsButton {
+        width: 100%;
+    }
+
+    .settingsDropdown {
+        width: calc(100vw - 1rem);
+    }
+
+    .marketplace-shell {
+        padding: 0.4rem;
+    }
+
+    .hero-panel {
+        padding: 0.75rem;
+        min-height: 160px;
+        border-radius: 6px;
+    }
+
+    .hero-copy h1 {
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+
+    .hero-copy p {
+        font-size: 0.8rem;
+    }
+
+    .hero-actions .primary-action,
+    .hero-actions .secondary-action {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.75rem;
+        min-height: 36px;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .category-pill {
+        font-size: 0.82rem;
+        padding: 0.5rem;
+    }
+
+    .vendor-card {
+        grid-template-columns: 52px 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .vendor-art {
+        width: 52px;
+        height: 52px;
+    }
+
+    .vendor-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .vendor-title-row strong {
+        font-size: 0.85rem;
+    }
+
+    .profile-cover {
+        min-height: 110px;
+    }
+
+    .profile-title h2 {
+        font-size: 1.1rem;
+    }
+
+    .slot-row {
+        grid-template-columns: 1fr;
+    }
+
+    .service-row {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.6rem 0.4rem;
+    }
+
+    .service-row-actions {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .item-thumb {
+        width: 44px;
+        height: 44px;
+    }
+
+    .marketplace-merchant-banner {
+        padding: 1rem 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .merchant-banner-text h2 {
+        font-size: 1.1rem;
+    }
+
+    .merchant-banner-text p {
+        font-size: 0.82rem;
+    }
+
+    .merchant-banner-btn-primary,
+    .merchant-banner-btn-secondary {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    .marketplace-footer {
+        padding: 1.5rem 0.75rem 0.75rem;
+    }
+
+    .footer-top-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .footer-brand {
+        font-size: 1.2rem;
+    }
+
+    .cart-modal-backdrop {
+        padding: 0 0;
+        align-items: flex-end;
+    }
+
+    .cart-modal-dialog {
+        max-height: 95vh;
+        border-radius: 16px 16px 0 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .cart-modal-header {
+        padding: 0.75rem;
+    }
+
+    .cart-modal-header h3 {
+        font-size: 1rem;
+    }
+
+    .cart-modal-items {
+        padding: 0.75rem;
+        max-height: 240px;
+    }
+
+    .cart-checkout-section {
+        padding: 0.75rem;
+    }
+
+    .cart-item-row {
+        grid-template-columns: 46px 1fr;
+        gap: 0.5rem;
+        padding: 0.65rem 0.6rem;
+    }
+
+    .cart-item-thumb {
+        width: 46px;
+        height: 46px;
+    }
+
+    .cart-item-details strong {
+        font-size: 0.85rem;
+    }
+
+    .sticky-cart-bar {
+        margin: 0.5rem -0.5rem -0.5rem -0.5rem;
+        padding: 0.6rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        min-height: auto;
+    }
+
+    .cart-badge-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .sticky-cart-info strong {
+        font-size: 0.88rem;
+    }
+
+    .sticky-cart-sub {
+        font-size: 0.76rem;
+    }
+
+    .cart-checkout-btn {
+        justify-content: center;
+        font-size: 0.82rem;
+        padding: 0.6rem 0.75rem;
+    }
+
+    .likedShopGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form-actions-split {
+        grid-template-columns: 1fr;
+    }
+
+    .address-grid-2,
+    .address-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-direct-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-rail,
+    .vendor-results,
+    .profile-panel {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        scrollbar-gutter: auto;
+    }
+
+    .settingsDropdown {
+        width: calc(100vw - 1rem);
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Utility: prevent text overflow everywhere
+   -------------------------------------------------------------------------- */
+.vendor-title-row strong,
+.cart-item-details strong,
+.order-vendor-subtitle,
+.web-name,
+.footer-brand {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ensure images never overflow their containers */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Prevent horizontal scroll on tiny viewports */
+.home-content,
+.marketplace-shell,
+.nav {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS — hp-css pass
+   Fixes sticky/dropdown clipping, nav flex wrapper, tablet 2-col grids,
+   sidebar category list, and full-screen mobile cart modal.
+   ========================================================================== */
+
+/* Allow dropdowns/suggestions to escape .nav and keep position:sticky working */
+html,
+body {
+    overflow-x: clip;
+}
+
+.home-content,
+.marketplace-shell {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.nav {
+    max-width: 100%;
+    overflow-x: visible;
+}
+
+.search-item {
+    position: relative;
+}
+
+.market-grid > *,
+.vendor-card,
+.likedShopCard,
+.hero-copy,
+.hero-card,
+.service-row > div {
+    min-width: 0;
+}
+
+.profile-about,
+.hero-copy p,
+.showcase-description,
+.merchant-banner-text p {
+    overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop  1025px+
+   -------------------------------------------------------------------------- */
+@media (min-width: 1025px) {
+    .nav > div:last-child {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .likedShopGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .likedShopGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Large Tablet  769px – 1024px
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav > div:last-child {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .search-item {
+        flex: 1 1 240px;
+        min-width: 200px;
+        max-width: 400px;
+    }
+
+    /* Inside the 190px category rail, keep pills single-column so text never clips */
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .category-pill {
+        text-align: left;
+    }
+
+    .category-pill span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .likedShopGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-card-top {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet  481px – 768px
+   -------------------------------------------------------------------------- */
+@media (min-width: 481px) and (max-width: 768px) {
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        gap: 0.65rem;
+    }
+
+    .web-name {
+        order: 1;
+        text-align: left;
+        flex: 0 1 auto;
+    }
+
+    .nav > div:last-child {
+        order: 2;
+        width: auto;
+        flex: 0 1 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+
+    .freeListing,
+    .logSign,
+    .settingsMenu {
+        width: auto;
+        order: initial;
+    }
+
+    .listing,
+    .signUp,
+    .settingsButton,
+    .my-orders-nav-btn {
+        width: auto;
+    }
+
+    .settingsDropdown {
+        left: auto;
+        right: 0;
+        width: min(290px, calc(100vw - 2rem));
+    }
+
+    .search-item {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        flex: 1 0 100%;
+        margin-top: 0.15rem;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vendor-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .likedShopGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .highlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-row > div {
+        min-width: 0;
+        flex: 1 1 180px;
+    }
+
+    .cart-modal-dialog {
+        max-width: min(560px, calc(100vw - 2rem));
+        max-height: 90vh;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile  320px – 480px
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.65rem 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .web-name {
+        order: 1;
+        text-align: center;
+        white-space: normal;
+        width: 100%;
+    }
+
+    .search-item {
+        order: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        margin-top: 0;
+    }
+
+    .nav > div:last-child {
+        order: 3;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        justify-content: stretch;
+        gap: 0.5rem;
+    }
+
+    .nav > div:last-child > * {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+    }
+
+    .freeListing,
+    .logSign,
+    .settingsMenu {
+        width: 100%;
+    }
+
+    .listing,
+    .signUp,
+    .settingsButton,
+    .my-orders-nav-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .settingsDropdown {
+        left: auto;
+        right: 0;
+        transform: none;
+        width: min(290px, calc(100vw - 1.5rem));
+    }
+
+    .hero-card-top {
+        flex-wrap: wrap;
+        gap: 0.4rem 0.75rem;
+    }
+
+    .hero-card-top strong {
+        font-size: 1.5rem;
+    }
+
+    .vendor-list {
+        grid-template-columns: 1fr;
+    }
+
+    .likedShopGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .likedShopCard .primary-action,
+    .likedShopCard .likedRemoveBtn {
+        width: 100%;
+    }
+
+    .map-filter {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profile-title p {
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .vendor-matched-item-badge {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .vendor-matched-item-badge strong {
+        max-width: 150px;
+    }
+
+    .service-row > div {
+        flex: 1 1 150px;
+        min-width: 0;
+    }
+
+    .touch-prompt-box {
+        flex-wrap: wrap;
+        padding: 0.85rem;
+    }
+
+    .order-quantity-row {
+        flex-wrap: wrap;
+    }
+
+    /* Full-screen Cart Modal on Mobile */
+    .cart-modal-backdrop {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .cart-modal-dialog {
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+
+    .cart-modal-items {
+        flex: 1 1 auto;
+        max-height: none;
+        padding: 0.9rem;
+    }
+
+    .cart-checkout-section {
+        border-radius: 0;
+        padding: 0.9rem;
+    }
+
+    .cart-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+    }
+
+    .cart-clear-btn,
+    .cart-submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .sticky-cart-bar {
+        margin: 0.75rem -1rem -1rem -1rem;
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Very Small Mobile  up to 360px
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+    .nav > div:last-child > * {
+        flex: 1 1 100%;
+    }
+
+    .settingsDropdown {
+        width: calc(100vw - 1.25rem);
+    }
+
+    .vendor-title-row {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 320px) {
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-modal-header,
+    .cart-modal-items,
+    .cart-checkout-section {
+        padding: 0.75rem;
+    }
+}

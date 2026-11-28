@@ -639,3 +639,304 @@ select.stateInput,
 select.cityInput {
     cursor: pointer;
 }
+
+/* ============================================================
+   RESPONSIVE ADDITIONS — VyaparHub Admin Listings
+   Breakpoints: mobile 320-480 | tablet 481-768 | lg-tablet 769-1024 | desktop 1025+
+   ============================================================ */
+
+/* Large tablet: 769px – 1024px */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .listingContent {
+        max-width: 95%;
+    }
+
+    .listingForm {
+        width: 85%;
+    }
+
+    .categoriesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 14px;
+    }
+
+    .listingTableFormaData {
+        min-width: 820px;
+    }
+}
+
+/* Tablet: 481px – 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    .listingContent {
+        max-width: 100%;
+        padding: 0 0.85rem;
+    }
+
+    .listingForm {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .listingFormData {
+        padding: 1rem;
+    }
+
+    .listingFormHeader,
+    .listingDataHeader,
+    .categoriesHeader {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    .categoriesHeader {
+        margin-bottom: 1rem;
+    }
+
+    .cancelEditBtn,
+    .addNewCategoryBtn {
+        width: 100%;
+        text-align: center;
+        min-height: 40px;
+    }
+
+    /* Form table rows — already stacking at 980px, keep label full-width */
+    .listingTable tr {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .listingTable td:first-child {
+        width: 100%;
+    }
+
+    .categoriesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 12px;
+    }
+
+    /* Data table still needs horizontal scroll */
+    .listingFormData {
+        overflow-x: auto;
+    }
+
+    .listingTableFormaData {
+        min-width: 760px;
+    }
+
+    .tableActions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    /* Category modal */
+    .categoryModalContent {
+        width: 92%;
+        padding: 20px;
+    }
+}
+
+/* Mobile: 320px – 480px */
+@media (max-width: 480px) {
+    .listingContent {
+        max-width: 100%;
+        padding: 0 0.5rem;
+        margin: 1rem auto;
+    }
+
+    .listingForm {
+        width: 100%;
+        padding: 0.9rem;
+        border-radius: 12px;
+    }
+
+    .listingFormData {
+        padding: 0.75rem;
+        border-radius: 12px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        margin-top: 1.25rem;
+    }
+
+    /* Section header — stack vertically */
+    .listingFormHeader,
+    .listingDataHeader,
+    .categoriesHeader {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    .categoriesHeader {
+        margin-bottom: 1rem;
+    }
+
+    .listingFormHeader h2,
+    .listingDataHeader h2 {
+        font-size: 1.1rem;
+    }
+
+    /* Cancel / action buttons — full width */
+    .cancelEditBtn,
+    .addNewCategoryBtn {
+        width: 100%;
+        text-align: center;
+        min-height: 42px;
+        font-size: 0.9rem;
+    }
+
+    /* Submit button already 100% width */
+    .addListing {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+    }
+
+    /* Form table rows — always stacked on mobile */
+    .listingTable tr {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.3rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .listingTable td:first-child {
+        width: 100%;
+        flex-shrink: unset;
+    }
+
+    .listingTable td:last-child {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Inputs already 100% width; ensure comfortable touch targets */
+    .businessInput,
+    .ownerInput,
+    .numberInput,
+    .dateInput,
+    .addressInput,
+    .stateInput,
+    .cityInput,
+    .descriptionInput,
+    .priceInput,
+    .tagInput,
+    .highlightsInput,
+    .actionInput,
+    .ownerPasswordInput {
+        padding: 0.7rem 0.85rem;
+        font-size: 0.95rem;
+        border-radius: 10px;
+    }
+
+    /* Categories section */
+    .categoriesSection {
+        padding: 14px;
+        margin: 16px 0;
+    }
+
+    .categoriesHeading {
+        font-size: 1rem;
+        margin-bottom: 14px;
+    }
+
+    .categoriesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: 10px;
+    }
+
+    .categorySquare {
+        padding: 1.8rem 10px 10px;
+    }
+
+    .categorySquareImage {
+        width: 60px;
+        height: 60px;
+    }
+
+    .addCategorySquare {
+        min-height: 110px;
+    }
+
+    .addCategoryIcon {
+        font-size: 30px;
+    }
+
+    /* Data table — horizontal scroll, reduce min-width for sanity */
+    .listingTableFormaData {
+        min-width: 640px;
+        font-size: 0.82rem;
+    }
+
+    .listingTableFormaData th,
+    .listingTableFormaData td {
+        padding: 0.65rem 0.6rem;
+    }
+
+    .businessCell {
+        min-width: 120px;
+    }
+
+    .addressCell {
+        max-width: 160px;
+    }
+
+    /* Action buttons inside table */
+    .tableActions {
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .editListingBtn,
+    .deleteListingBtn {
+        width: 100%;
+        min-height: 32px;
+        font-size: 0.8rem;
+    }
+
+    /* Category modal — full-width friendly */
+    .categoryModalContent {
+        width: 95%;
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .categoryModalPreview,
+    .categoryModalPlaceholder {
+        width: 90px;
+        height: 90px;
+    }
+
+    .categoryModalInput {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .categoryModalButtons {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .categoryModalCancel,
+    .categoryModalAdd {
+        width: 100%;
+        padding: 11px;
+        font-size: 0.95rem;
+    }
+
+    /* Selected categories info */
+    .selectedCategoriesInfo {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    /* Password / status badges */
+    .passwordStatusBadge,
+    .categoryBadge {
+        font-size: 0.72rem;
+        padding: 0.28rem 0.5rem;
+    }
+}

@@ -880,7 +880,7 @@ export const HomePage = () => {
         setShowSignUp(false);
         setShowLogin(false);
         setShowFreeListing(false);
-        alert(`Welcome, ${publicUser.name}! Account created in database.`);
+        toast.success(`Welcome, ${publicUser.name}! Account created successfully! 🎉`);
     };
 
     const handleLogout = () => {

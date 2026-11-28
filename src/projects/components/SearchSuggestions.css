@@ -368,3 +368,166 @@
         max-width: 180px;
     }
 }
+
+/* ============================================================
+   RESPONSIVE — SearchSuggestions
+   Mobile: 320px–480px | Tablet: 481px–768px | Desktop: 1025px+
+   ============================================================ */
+
+/* ---- Mobile (320px – 480px) ---- */
+@media (max-width: 480px) {
+    .search-suggestions-container {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        min-width: unset;
+        max-width: 100%;
+        max-height: 60vh;
+        border-radius: 20px 20px 0 0;
+        z-index: 1200;
+        box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.18);
+        animation: suggestionsSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes suggestionsSlideUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .suggestions-header {
+        padding: 10px 12px 8px;
+    }
+
+    .suggestions-tabs {
+        gap: 5px;
+    }
+
+    .tab-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .suggestions-body {
+        max-height: calc(60vh - 90px);
+    }
+
+    .suggestion-row {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .suggestion-title {
+        font-size: 13px;
+        max-width: 160px;
+    }
+
+    .suggestion-subtitle {
+        font-size: 11px;
+    }
+
+    /* Hide meta tags (price/rating) on very small screens to save space */
+    .suggestion-meta {
+        display: none;
+    }
+
+    .suggestions-footer {
+        padding: 7px 12px;
+        font-size: 10px;
+    }
+
+    /* Hide keyboard shortcuts hint on mobile */
+    .suggestions-footer kbd,
+    .suggestions-footer > span:last-child {
+        display: none;
+    }
+
+    .type-icon-box {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+}
+
+/* ---- Tablet (481px – 768px) ---- */
+@media (min-width: 481px) and (max-width: 768px) {
+    .search-suggestions-container {
+        min-width: unset;
+        max-width: 100%;
+        width: 100%;
+        border-radius: 14px;
+        z-index: 1150;
+    }
+
+    .suggestions-body {
+        max-height: 300px;
+    }
+
+    .suggestion-title {
+        max-width: 200px;
+    }
+
+    /* Keep meta but limit size */
+    .item-price-tag,
+    .shop-rating-tag {
+        font-size: 11.5px;
+        padding: 2px 6px;
+    }
+}
+
+/* ---- Desktop (1025px+) ---- */
+@media (min-width: 1025px) {
+    .search-suggestions-container {
+        min-width: 360px;
+        max-width: 580px;
+    }
+
+    .suggestions-body {
+        max-height: 400px;
+    }
+}
+
+/* ---- Enhanced Z-Index, Scroll & Full-Width Mobile Refinements ---- */
+@media (max-width: 480px) {
+    .search-suggestions-container {
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 65dvh;
+        z-index: 9500;
+    }
+
+    .suggestions-body {
+        max-height: calc(65dvh - 88px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .suggestion-title {
+        max-width: 100%;
+    }
+
+    .suggestions-footer > span:last-child {
+        display: inline;
+        line-height: 1.35;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .search-suggestions-container {
+        z-index: 9500;
+        max-height: 65vh;
+    }
+
+    .suggestions-body {
+        max-height: 320px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+}
+

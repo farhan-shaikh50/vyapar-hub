@@ -747,3 +747,286 @@ section.adminHome {
         flex-direction: column;
     }
 }
+
+/* ============================================================
+   RESPONSIVE ADDITIONS — VyaparHub Admin Dashboard
+   Breakpoints: mobile 320-480 | tablet 481-768 | lg-tablet 769-1024 | desktop 1025+
+   ============================================================ */
+
+/* Large tablet: 769px – 1024px */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .adminDashBoard,
+    section.adminHome,
+    .adminUsersPage {
+        padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .dashboardStatsGrid,
+    .adminHomeStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboardQuickStats,
+    .adminUsersStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adminUsersHeroIcon {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+
+    .dashboardListGrid {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    }
+}
+
+/* Tablet: 481px – 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    .adminDashBoard,
+    section.adminHome,
+    .adminUsersPage {
+        padding: 1.25rem 0.85rem 2rem;
+    }
+
+    .dashboardHero,
+    .adminHomeHeader,
+    .adminUsersHero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1.25rem;
+    }
+
+    .dashboardPulse {
+        flex: auto;
+        min-height: 110px;
+    }
+
+    .dashboardStatsGrid,
+    .adminHomeStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboardQuickStats,
+    .adminUsersStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adminUsersHeroIcon {
+        width: 68px;
+        height: 68px;
+        font-size: 1.75rem;
+    }
+
+    .adminUsersToolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .adminUsersSearch {
+        width: 100%;
+    }
+
+    .dashboardDetailPanel,
+    .dashboardRecentPanel,
+    .adminUsersPanel {
+        padding: 1rem;
+    }
+
+    .dashboardListGrid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    }
+
+    .recentBusinessList article {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .approveRequestBtn,
+    .deleteUserBtn {
+        width: 100%;
+        justify-content: center;
+        min-height: 38px;
+    }
+}
+
+/* Mobile: 320px – 480px */
+@media (max-width: 480px) {
+    .adminDashBoard,
+    section.adminHome,
+    .adminUsersPage {
+        padding: 0.85rem 0.6rem 1.75rem;
+    }
+
+    .dashboardHero,
+    .adminHomeHeader,
+    .adminUsersHero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.9rem;
+        border-radius: 12px;
+    }
+
+    /* Hide the pulse widget on very small screens to save space */
+    .dashboardPulse {
+        display: none;
+    }
+
+    .dashboardHero h1,
+    .adminHomeHeader h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .dashboardHero p,
+    .adminHomeHeader p {
+        font-size: 0.9rem;
+    }
+
+    .dashboardStatsGrid,
+    .adminHomeStats {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    .dashboardStatCard,
+    .statCard {
+        min-height: 130px;
+        padding: 1rem;
+    }
+
+    .dashboardStatCard strong,
+    .statCard h2 {
+        font-size: 2rem;
+    }
+
+    .dashboardQuickStats,
+    .adminUsersStats {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .dashboardQuickStats article,
+    .adminUsersStats article {
+        padding: 0.75rem;
+        gap: 0.65rem;
+    }
+
+    .dashboardDetailPanel,
+    .dashboardRecentPanel,
+    .adminUsersPanel {
+        padding: 0.85rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboardPanelHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    .dashboardPanelHeader h2 {
+        font-size: 1.15rem;
+    }
+
+    /* Table wrapper already has overflow-x: auto — ensure smooth touch scroll & no viewport bleed */
+    .dashboardTableWrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dashboardTable {
+        min-width: 540px;
+    }
+
+    .dashboardTable td > div {
+        flex-wrap: wrap;
+    }
+
+    .dashboardListGrid,
+    .dashboardListGrid.compact {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboardCategoryItem,
+    .dashboardMiniItem {
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    .recentBusinessList article {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem;
+    }
+
+    .recentBusinessList small {
+        align-self: flex-start;
+    }
+
+    /* Users page */
+    .adminUsersHeroIcon {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .adminUsersHero h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .adminUsersToolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .adminUsersToolbar h2 {
+        font-size: 1.15rem;
+    }
+
+    .adminUsersSearch {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    /* Approval / delete buttons — full width outside tables, compact inside table cells */
+    .approveRequestBtn,
+    .deleteUserBtn {
+        width: 100%;
+        justify-content: center;
+        min-height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .dashboardTable .approveRequestBtn,
+    .dashboardTable .deleteUserBtn {
+        width: auto;
+        min-height: 34px;
+        font-size: 0.82rem;
+    }
+
+    /* Request message cell — prevent overflow */
+    .requestMessageCell {
+        min-width: 180px;
+        font-size: 0.85rem;
+    }
+
+    /* Badges keep wrapping nicely */
+    .userRoleBadge,
+    .userStatusBadge,
+    .requestStatusBadge {
+        font-size: 0.72rem;
+        padding: 0.28rem 0.55rem;
+    }
+}

@@ -366,3 +366,244 @@
     from { transform: scale(0.95); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* ============================================================
+   RESPONSIVE — MyOrdersModal
+   Mobile: 320px–480px | Tablet: 481px–768px | Desktop: 1025px+
+   ============================================================ */
+
+/* ---- Mobile (320px – 480px) ---- */
+@media (max-width: 480px) {
+    .orders-modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .orders-modal-dialog {
+        max-width: 100%;
+        width: 100%;
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        animation: slideUpMobile 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUpMobile {
+        from { transform: translateY(100%); opacity: 0.8; }
+        to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .orders-modal-header {
+        padding: 14px 16px;
+    }
+
+    .orders-modal-header h3 {
+        font-size: 1.05rem;
+    }
+
+    .orders-modal-body {
+        padding: 14px 12px;
+        gap: 14px;
+    }
+
+    .order-card {
+        padding: 14px 12px;
+    }
+
+    /* Stack header row on very small screens */
+    .order-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .order-shop-name {
+        font-size: 0.95rem;
+    }
+
+    /* Stepper — compress for narrow screens */
+    .order-stepper {
+        gap: 0;
+        padding: 0 4px;
+        margin: 12px 0;
+    }
+
+    .stepper-step {
+        font-size: 9.5px;
+    }
+
+    .stepper-circle {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    /* Actions — full-width stack */
+    .order-card-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-whatsapp-track,
+    .btn-cancel-order,
+    .btn-delete-order {
+        width: 100%;
+        justify-content: center;
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    /* Cancel confirm dialog */
+    .order-cancel-confirm-dialog select {
+        width: 100%;
+    }
+
+    .order-cancel-confirm-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn-confirm-cancel,
+    .btn-dismiss-cancel {
+        width: 100%;
+        text-align: center;
+        padding: 10px 14px;
+    }
+
+    /* Details row — wrap on tiny screens */
+    .order-details-row {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 13px;
+    }
+}
+
+/* ---- Tablet (481px – 768px) ---- */
+@media (min-width: 481px) and (max-width: 768px) {
+    .orders-modal-dialog {
+        max-width: 92%;
+        max-height: 88vh;
+        border-radius: 18px;
+    }
+
+    .orders-modal-header {
+        padding: 16px 20px;
+    }
+
+    .orders-modal-body {
+        padding: 16px 18px;
+        gap: 16px;
+    }
+
+    .order-card {
+        padding: 16px;
+    }
+
+    .order-card-actions {
+        flex-wrap: wrap;
+    }
+
+    .btn-whatsapp-track,
+    .btn-cancel-order {
+        flex: 1;
+        justify-content: center;
+        min-width: 130px;
+    }
+}
+
+/* ---- Desktop (1025px+) ---- */
+@media (min-width: 1025px) {
+    .orders-modal-dialog {
+        max-width: 720px;
+    }
+}
+
+/* ---- Enhanced Full-Screen Mobile & Scrollable Stack Refinements ---- */
+@media (max-width: 480px) {
+    .orders-modal-backdrop {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .orders-modal-dialog {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+
+    .orders-modal-header {
+        flex-shrink: 0;
+        gap: 10px;
+    }
+
+    .orders-modal-header h3 {
+        font-size: 1rem;
+        line-height: 1.3;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .orders-modal-close {
+        min-width: 40px;
+        min-height: 40px;
+        flex-shrink: 0;
+    }
+
+    .orders-modal-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .order-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .order-shop-name,
+    .order-product-name {
+        overflow-wrap: anywhere;
+    }
+
+    .order-stepper {
+        gap: 4px;
+    }
+
+    .stepper-step {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .orders-modal-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .orders-modal-close {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .orders-modal-dialog {
+        max-width: 680px;
+        max-height: 86vh;
+    }
+
+    .orders-modal-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+

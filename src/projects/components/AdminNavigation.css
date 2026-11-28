@@ -56,3 +56,120 @@
 .usersPageBtn.active {
     background-color: #e5e7eb;
 }
+
+/* ============================================================
+   RESPONSIVE ADDITIONS — VyaparHub Admin Navigation
+   Breakpoints: mobile 320-480 | tablet 481-768 | lg-tablet 769-1024 | desktop 1025+
+   ============================================================ */
+
+/* Large tablet: 769px – 1024px */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .adminListingsPage .nav {
+        gap: 0.65rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .navigateHomeBtn,
+    .navigateDashBoardBtn,
+    .navigateListingsBtn,
+    .usersPageBtn,
+    .adminLogoutBtn {
+        padding: 0.45rem 0.85rem;
+        font-size: 14px;
+    }
+}
+
+/* Tablet: 481px – 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    .adminListingsPage .nav {
+        gap: 0.5rem;
+        padding: 0.75rem 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .adminListingsPage .nav > .web-name {
+        flex: 1 0 100%;
+        font-size: 1.25rem;
+        text-align: center;
+    }
+
+    .adminListingsPage .nav > div {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .navigateHomeBtn,
+    .navigateDashBoardBtn,
+    .navigateListingsBtn,
+    .usersPageBtn,
+    .adminLogoutBtn {
+        width: 100%;
+        padding: 0.45rem 0.75rem;
+        font-size: 13px;
+        text-align: center;
+        min-height: 38px;
+    }
+}
+
+/* Mobile: 320px – 480px */
+@media (max-width: 480px) {
+    .adminListingsPage {
+        overflow-x: hidden;
+    }
+
+    .adminListingsPage .nav {
+        display: grid;
+        /* Brand spans top row, 2 nav buttons per row, logout spans bottom row */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding: 0.65rem 0.6rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .adminListingsPage .nav > .web-name {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 1.15rem;
+        padding-bottom: 0.2rem;
+    }
+
+    .adminListingsPage .nav > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .navigateHomeBtn,
+    .navigateDashBoardBtn,
+    .navigateListingsBtn,
+    .usersPageBtn,
+    .adminLogoutBtn {
+        width: 100%;
+        padding: 0.5rem 0.5rem;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-align: center;
+        min-height: 38px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Logout wrapper + button span full width at the bottom */
+    .adminListingsPage .nav > .adminLogout {
+        grid-column: 1 / -1;
+    }
+
+    .adminLogoutBtn {
+        grid-column: 1 / -1;
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .adminLogoutBtn:hover {
+        background-color: #fecaca;
+        transform: none;
+    }
+}

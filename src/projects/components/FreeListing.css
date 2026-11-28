@@ -1571,3 +1571,723 @@
         flex-direction: column;
     }
 }
+
+
+/* ==========================================================================
+   FreeListing.css — Enhanced Responsive Media Queries
+   Added/extended breakpoints for full coverage (appended below existing queries)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Large Tablet: 769px – 1024px  (supplement the existing ≤1024 block)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .fl-navbar {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .fl-brand {
+        font-size: 1.3rem;
+    }
+
+    .fl-hero {
+        padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Steps & Stories — 2 columns on large tablet */
+    .fl-steps-grid,
+    .fl-stories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* Trust strip — 3 column already fine; ensure no overflow */
+    .fl-trust-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .fl-section {
+        padding: 3.5rem 1.5rem;
+    }
+
+    .fl-form-card {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .fl-help-content {
+        padding: 2.25rem 2rem;
+        gap: 1.5rem;
+    }
+
+    .fl-help-text h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet: 481px – 768px  (complement existing ≤768 block)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) and (min-width: 481px) {
+    .fl-navbar {
+        padding: 0.75rem 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .fl-brand {
+        font-size: 1.25rem;
+    }
+
+    .fl-brand-badge {
+        font-size: 10px;
+        padding: 2px 8px;
+    }
+
+    /* Steps & stories: 2-column grid on tablet */
+    .fl-steps-grid,
+    .fl-stories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .fl-trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fl-hero-container {
+        gap: 2rem;
+    }
+
+    .fl-form-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .fl-section {
+        padding: 2.75rem 1rem;
+    }
+
+    .fl-section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .fl-help-content {
+        padding: 1.75rem 1.5rem;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .fl-help-text h3 {
+        font-size: 1.5rem;
+    }
+
+    .fl-help-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .fl-bottom-cta h2 {
+        font-size: 1.65rem;
+    }
+
+    /* Comparison table — always scrollable on tablet */
+    .fl-comparison-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Modal */
+    .fl-modal-card {
+        padding: 1.75rem 1.5rem;
+        border-radius: 18px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: 320px – 480px  (supplement existing ≤480 block)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    /* Navbar */
+    .fl-navbar {
+        padding: 0.6rem 0.9rem;
+        gap: 0.5rem;
+    }
+
+    .fl-brand {
+        font-size: 1.15rem;
+    }
+
+    .fl-login-link span {
+        display: none; /* icon-only on tiny screens */
+    }
+
+    /* Hero */
+    .fl-hero {
+        padding: 1.5rem 0.9rem 2.5rem;
+    }
+
+    .fl-hero-heading {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .fl-hero-subheading {
+        font-size: 1rem;
+    }
+
+    .fl-badge-pill {
+        font-size: 11.5px;
+        padding: 5px 11px;
+    }
+
+    /* Trust strip — single column, compact */
+    .fl-trust-strip {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .fl-trust-item {
+        padding: 10px 12px;
+    }
+
+    /* Form card */
+    .fl-form-card {
+        padding: 1.25rem 1rem;
+        border-radius: 12px;
+    }
+
+    .fl-form-mode-switch {
+        gap: 3px;
+    }
+
+    .fl-mode-btn {
+        padding: 8px 10px;
+        font-size: 12.5px;
+        gap: 5px;
+    }
+
+    /* Phone field: ensure prefix + input fit on 320px */
+    .fl-phone-prefix {
+        padding: 10px 10px;
+        font-size: 13.5px;
+    }
+
+    .fl-phone-field input {
+        padding: 10px 10px;
+        font-size: 14px;
+    }
+
+    /* Category grid: single column already set; ensure pill text fits */
+    .fl-cat-pill {
+        font-size: 12.5px;
+        padding: 9px 10px;
+    }
+
+    /* Locality chips — wrap nicely */
+    .fl-locality-chips {
+        gap: 5px;
+    }
+
+    .fl-chip {
+        font-size: 11.5px;
+        padding: 4px 9px;
+    }
+
+    /* Submit button */
+    .fl-submit-btn {
+        font-size: 14.5px;
+        padding: 13px 18px;
+    }
+
+    /* Section / general */
+    .fl-section {
+        padding: 2.25rem 0.9rem;
+    }
+
+    .fl-section-header {
+        margin-bottom: 1.75rem;
+    }
+
+    .fl-section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .fl-section-header p {
+        font-size: 0.95rem;
+    }
+
+    /* Steps grid: already 1 column via existing query */
+    .fl-step-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .fl-step-card h3 {
+        font-size: 1.1rem;
+    }
+
+    /* Stories grid: 1 column */
+    .fl-stories-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .fl-story-card {
+        padding: 1.25rem;
+    }
+
+    /* Comparison table */
+    .fl-comparison-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fl-comp-table th,
+    .fl-comp-table td {
+        padding: 0.85rem 1rem;
+        font-size: 13px;
+    }
+
+    /* Help banner */
+    .fl-help-content {
+        padding: 1.5rem 1rem;
+        border-radius: 14px;
+        gap: 1.25rem;
+    }
+
+    .fl-help-text h3 {
+        font-size: 1.3rem;
+    }
+
+    .fl-help-text p {
+        font-size: 13.5px;
+    }
+
+    .fl-help-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .fl-help-btn-wa,
+    .fl-help-btn-call {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 16px;
+    }
+
+    /* Bottom CTA */
+    .fl-bottom-cta {
+        padding: 2.75rem 1rem;
+    }
+
+    .fl-bottom-cta h2 {
+        font-size: 1.55rem;
+    }
+
+    .fl-bottom-cta p {
+        font-size: 14px;
+    }
+
+    .fl-cta-scroll-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 20px;
+    }
+
+    /* Footer */
+    .fl-footer {
+        padding: 1.5rem 1rem;
+    }
+
+    .fl-footer-content {
+        gap: 0.75rem;
+        font-size: 12px;
+    }
+
+    /* Modal */
+    .fl-modal-overlay {
+        padding: 0.75rem;
+    }
+
+    .fl-modal-card {
+        padding: 1.25rem 1rem;
+        border-radius: 16px;
+    }
+
+    .fl-modal-check-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+
+    .fl-modal-card h2 {
+        font-size: 1.35rem;
+    }
+
+    .fl-modal-subtitle {
+        font-size: 13.5px;
+    }
+
+    .fl-modal-info-box {
+        padding: 0.85rem 1rem;
+    }
+
+    .fl-info-row {
+        font-size: 12.5px;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    /* Preview wrapper — keep compact on mobile */
+    .fl-preview-wrapper {
+        padding: 1rem;
+    }
+
+    .fl-store-cover {
+        height: 155px;
+    }
+
+    .fl-store-name {
+        font-size: 1.1rem;
+    }
+
+    /* FAQ */
+    .fl-faq-question {
+        font-size: 14px;
+        padding: 1rem 1.1rem;
+    }
+
+    .fl-faq-answer {
+        font-size: 13.5px;
+        padding: 0 1.1rem 1rem;
+    }
+
+    /* Preview stats */
+    .fl-preview-stats {
+        gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .fl-stat-box strong {
+        font-size: 13.5px;
+    }
+
+    .fl-stat-box span {
+        font-size: 10.5px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Very small screens: 320px and below
+   -------------------------------------------------------------------------- */
+@media (max-width: 320px) {
+    .fl-navbar {
+        padding: 0.5rem 0.7rem;
+    }
+
+    .fl-brand {
+        font-size: 1.05rem;
+    }
+
+    .fl-brand-badge {
+        display: none;
+    }
+
+    .fl-btn-back {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+
+    .fl-hero {
+        padding: 1.25rem 0.7rem 2rem;
+    }
+
+    .fl-form-card {
+        padding: 1rem 0.75rem;
+    }
+
+    .fl-submit-btn {
+        font-size: 13.5px;
+    }
+
+    .fl-section {
+        padding: 1.75rem 0.7rem;
+    }
+
+    .fl-modal-card {
+        padding: 1rem 0.75rem;
+    }
+}
+
+
+/* ==========================================================================
+   FreeListing.css — Overflow Prevention & Multi-Breakpoint Refinements
+   (Desktop 1025px+, Large Tablet 769-1024px, Tablet 481-768px, Mobile 320-480px)
+   ========================================================================== */
+
+.fl-wrapper,
+.fl-wrapper *,
+.fl-wrapper *::before,
+.fl-wrapper *::after {
+    box-sizing: border-box;
+}
+
+.fl-wrapper {
+    overflow-x: hidden;
+}
+
+.fl-hero-left,
+.fl-hero-right,
+.fl-form-card,
+.fl-preview-wrapper,
+.fl-store-card,
+.fl-comparison-table-wrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fl-phone-field,
+.fl-input-with-icon,
+.fl-input-with-icon input,
+.fl-input-group textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.fl-phone-field input {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Desktop compact range: 1025px – 1200px */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .fl-navbar {
+        padding: 0.85rem 1.25rem;
+        gap: 1rem;
+    }
+
+    .fl-nav-links {
+        gap: 0.5rem;
+    }
+
+    .fl-nav-link {
+        padding: 6px 8px;
+        font-size: 13.5px;
+    }
+
+    .fl-hero-container {
+        gap: 2.25rem;
+    }
+}
+
+/* Large Tablet: 769px – 1024px */
+@media (max-width: 1024px) {
+    .fl-navbar {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .fl-nav-links {
+        display: none;
+    }
+
+    .fl-nav-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fl-preview-wrapper {
+        width: 100%;
+    }
+
+    .fl-comparison-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fl-modal-card {
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+}
+
+/* Tablet: 481px – 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    .fl-navbar {
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+    }
+
+    .fl-trust-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .fl-form-mode-switch {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .fl-mode-btn {
+        flex: 1 1 200px;
+    }
+
+    .fl-steps-grid,
+    .fl-stories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fl-steps-grid .fl-step-card:last-child,
+    .fl-stories-grid .fl-story-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Small Tablet / Large Mobile: 481px – 600px */
+@media (max-width: 600px) and (min-width: 481px) {
+    .fl-trust-strip,
+    .fl-steps-grid,
+    .fl-stories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile: 320px – 480px */
+@media (max-width: 480px) {
+    .fl-navbar {
+        padding: 0.65rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .fl-nav-left {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .fl-nav-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-end;
+    }
+
+    .fl-login-link,
+    .fl-btn-back {
+        padding: 6px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .fl-form-mode-switch {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .fl-mode-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 9px 12px;
+    }
+
+    .fl-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fl-steps-grid,
+    .fl-stories-grid,
+    .fl-trust-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .fl-phone-prefix {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .fl-submit-btn {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.35;
+    }
+
+    .fl-preview-header {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .fl-store-cover {
+        height: auto;
+        min-height: 155px;
+    }
+
+    .fl-store-name {
+        word-break: break-word;
+    }
+
+    .fl-rating-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .fl-store-actions {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .fl-story-top,
+    .fl-story-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fl-faq-question {
+        gap: 8px;
+        line-height: 1.4;
+    }
+
+    .fl-modal-card {
+        width: 100%;
+        max-width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .fl-modal-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .fl-modal-btn-home,
+    .fl-modal-btn-another {
+        width: 100%;
+    }
+}
+
+/* Extra Narrow Mobile: <= 360px */
+@media (max-width: 360px) {
+    .fl-navbar {
+        padding: 0.55rem 0.65rem;
+    }
+
+    .fl-nav-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fl-login-link,
+    .fl-btn-back {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+        font-size: 11.5px;
+        padding: 6px 8px;
+    }
+
+    .fl-hero {
+        padding: 1.25rem 0.65rem 2rem;
+    }
+
+    .fl-form-card,
+    .fl-preview-wrapper {
+        padding: 1rem 0.75rem;
+    }
+}

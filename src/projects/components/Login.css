@@ -317,3 +317,512 @@
 .otp-resend-link:not(:disabled):hover {
     text-decoration: underline;
 }
+
+
+/* ==========================================================================
+   Login.css — Responsive Media Queries
+   Added for full breakpoint coverage (mobile-first additions)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Large Tablet: 769px – 1024px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .login-modal-content {
+        max-width: 460px;
+        width: 92%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet: 481px – 768px
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .loginpage {
+        align-items: flex-end; /* slide up from bottom on tablet */
+        padding-bottom: 0;
+    }
+
+    .login-modal-content {
+        max-width: 100%;
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        max-height: 92vh;
+    }
+
+    .loginContainer,
+    .signContainer {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .login1stRow,
+    .sign1stRow {
+        gap: 16px;
+        padding-top: 24px;
+    }
+
+    .number-validation {
+        padding-top: 24px;
+    }
+
+    .preNum {
+        font-size: 17px;
+        padding: 9px 8px;
+    }
+
+    .postNum {
+        font-size: 17px;
+        padding: 9px 8px;
+    }
+
+    .passInput,
+    .passReInput {
+        font-size: 14px;
+        padding: 13px 12px;
+    }
+
+    .loginFinalButton,
+    .finalSignUpButton,
+    .signUpVyaparButton,
+    .backLoginButton {
+        font-size: 15px;
+        padding: 10px 16px;
+    }
+
+    .termsConditions {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    .loginSignUpFinal {
+        font-size: 16px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: 320px – 480px
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .loginpage {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .login-modal-content {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 12px;
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+    }
+
+    .loginContainer,
+    .signContainer {
+        padding: 12px 14px;
+        gap: 14px;
+    }
+
+    .login1stRow,
+    .sign1stRow {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding-top: 18px;
+    }
+
+    .number-validation {
+        padding-top: 18px;
+    }
+
+    /* Phone number field — keep prefix + input side by side but sized for small screens */
+    .preNum {
+        width: 20%;
+        font-size: 15px;
+        padding: 10px 6px;
+    }
+
+    .postNum {
+        width: 78%;
+        font-size: 15px;
+        padding: 10px 8px;
+    }
+
+    .passInput,
+    .passReInput {
+        font-size: 14px;
+        padding: 12px 10px;
+        margin-top: 8px;
+    }
+
+    .loginFinalButton,
+    .finalSignUpButton,
+    .signUpVyaparButton,
+    .backLoginButton {
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: 12px;
+    }
+
+    .termsConditions {
+        font-size: 13.5px;
+        padding: 10px;
+    }
+
+    .termsPara {
+        padding: 6px;
+    }
+
+    .loginSignUpFinal {
+        font-size: 15px;
+    }
+
+    .errorMsg {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    /* OTP screen */
+    .otp-input-field {
+        font-size: 22px;
+        letter-spacing: 8px;
+        padding: 12px 8px;
+    }
+
+    .dev-otp-box {
+        padding: 10px 12px;
+    }
+
+    .dev-otp-action-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .otp-resend-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+
+/* ==========================================================================
+   Login.css — Enhanced Responsive Layout (Full-Screen Mobile, Full-Width Inputs,
+   Logo Sizing & Button Layout across Mobile 320-480px, Tablet 481-768px, Desktop 1025px+)
+   ========================================================================== */
+
+.login-modal-content,
+.login-modal-content *,
+.login-modal-content *::before,
+.login-modal-content *::after {
+    box-sizing: border-box;
+}
+
+.inpt-number {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.preNum {
+    width: 68px;
+    flex: 0 0 68px;
+    margin-right: 0;
+    text-align: center;
+}
+
+.postNum {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+}
+
+.passInput,
+.passReInput {
+    width: 100%;
+    max-width: 100%;
+}
+
+.loginWebName .web-name,
+.signWebName .web-name {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.loginSignUpFinal,
+.SignUpFinal {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.loginSignUpFinal p {
+    margin: 2px 0;
+}
+
+.loginFinalButton,
+.finalSignUpButton,
+.signUpVyaparButton,
+.backLoginButton {
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Large Tablet: 769px – 1024px */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .loginpage {
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .login-modal-content {
+        max-width: 480px;
+        width: 92%;
+        border-radius: 20px;
+    }
+
+    .loginWebName .web-name,
+    .signWebName .web-name {
+        font-size: 1.75rem;
+    }
+}
+
+/* Tablet: 481px – 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    .loginpage {
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .login-modal-content {
+        max-width: 460px;
+        width: 94%;
+        border-radius: 18px;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .loginContainer,
+    .signContainer {
+        padding: 20px 18px;
+        gap: 18px;
+    }
+
+    .login1stRow,
+    .sign1stRow {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding-top: 16px;
+    }
+
+    .loginWebName .web-name,
+    .signWebName .web-name {
+        font-size: 1.65rem;
+    }
+
+    .preNum {
+        width: 62px;
+        flex: 0 0 62px;
+        font-size: 16px;
+        padding: 11px 6px;
+    }
+
+    .postNum {
+        font-size: 16px;
+        padding: 11px 12px;
+    }
+
+    .passInput,
+    .passReInput {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+
+    .loginFinalButton,
+    .finalSignUpButton,
+    .signUpVyaparButton,
+    .backLoginButton {
+        width: 100%;
+        font-size: 15.5px;
+        padding: 12px 16px;
+    }
+}
+
+/* Mobile: 320px – 480px — Full-Screen Modal */
+@media (max-width: 480px) {
+    .loginpage {
+        align-items: stretch;
+        justify-content: stretch;
+        padding: 0;
+    }
+
+    .login-modal-content {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 0;
+        overflow-y: auto;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .close-btn {
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .loginContainer,
+    .signContainer {
+        width: 100%;
+        padding: 20px 16px 28px;
+        gap: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login1stRow,
+    .sign1stRow {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .loginWebName .web-name,
+    .signWebName .web-name {
+        font-size: 1.6rem;
+        line-height: 1.2;
+    }
+
+    .loginPara h4,
+    .signPara h4 {
+        font-size: 1.05rem;
+        margin: 0 0 4px;
+    }
+
+    .loginPara p,
+    .signPara p {
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .number-validation {
+        padding-top: 16px;
+    }
+
+    .inpt-number {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .preNum {
+        width: 58px;
+        flex: 0 0 58px;
+        margin-right: 0;
+        font-size: 15px;
+        padding: 11px 6px;
+        text-align: center;
+    }
+
+    .postNum {
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+        font-size: 15px;
+        padding: 11px 12px;
+    }
+
+    .passInput,
+    .passReInput {
+        width: 100%;
+        font-size: 14.5px;
+        padding: 12px 12px;
+        margin-top: 10px;
+    }
+
+    .termsConditions {
+        font-size: 13.5px;
+        padding: 10px 4px;
+    }
+
+    .loginSignUpFinal,
+    .SignUpFinal {
+        gap: 10px;
+        width: 100%;
+    }
+
+    .loginFinalButton,
+    .finalSignUpButton,
+    .signUpVyaparButton,
+    .backLoginButton {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px 16px;
+        border-radius: 12px;
+    }
+}
+
+/* Extra Narrow Mobile: <= 360px */
+@media (max-width: 360px) {
+    .loginContainer,
+    .signContainer {
+        padding: 16px 12px 24px;
+    }
+
+    .loginWebName .web-name,
+    .signWebName .web-name {
+        font-size: 1.45rem;
+    }
+
+    .preNum {
+        width: 52px;
+        flex: 0 0 52px;
+        font-size: 14px;
+        padding: 10px 4px;
+    }
+
+    .postNum {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .otp-input-field {
+        font-size: 20px;
+        letter-spacing: 6px;
+        padding: 10px 6px;
+    }
+}
