@@ -1,0 +1,319 @@
+.loginpage{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.login-modal-content{
+    background: white;
+    border-radius: 20px;
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); 
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #f0f0f0;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: #e0e0e0;
+    color: #000;
+}
+
+.loginContainer{
+    gap: 30px;
+    width: 100%;
+    padding: 20px;
+}
+
+.signContainer{
+    gap: 30px;
+    width: 100%;
+    padding: 20px;
+}
+
+.login1stRow,
+.sign1stRow{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    text-align: center;
+    padding-top: 5%;
+}
+
+.number-validation{
+    text-align: center;
+    padding-top: 35px;
+}
+
+.preNum{
+    width: 15%;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.postNum{
+    width: 83%;
+    font-size: 20px;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.passInput{
+    margin-top: 10px;
+    width: 100%;
+    font-size: 15px;
+    border-radius: 5px;
+    padding: 15px;
+    color: black;
+}
+
+.passReInput{
+    margin-top: 10px;
+    width: 100%;
+    font-size: 15px;
+    border-radius: 5px;
+    padding: 15px;
+    color: black;
+}
+
+.termsConditions{
+    padding: 15px;
+    text-align: center;
+}
+
+.loginSignUpFinal{
+    text-align: center;
+    font-size: 18px;
+}
+
+.termsConditions{
+    font-size: 17px;
+}
+
+.termsPara{
+    padding: 10px;
+}
+
+.loginFinalButton,
+.finalSignUpButton{
+    width: 100%;
+    font-size: 17px;
+    padding: 10px;
+    color: white;
+    background-color: rgb(55, 124, 55);
+    border-radius: 15px;
+    margin-bottom: 2%;
+}
+
+.signUpVyaparButton,
+.backLoginButton{
+    width: 100%;
+    font-size: 17px;
+    padding: 10px;
+    color: white;
+    background-color: navy;
+    border-radius: 15px;
+    margin-top: 2%;
+}
+
+.backLoginButton{
+    background-color: #334155;
+}
+
+.errorMsg{
+    color: #c62828;
+    background: #ffebee;
+    border-radius: 5px;
+    margin: 12px 0 0;
+    padding: 10px;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   OTP Verification Styles
+   -------------------------------------------------------------------------- */
+.otp-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.otp-subtext {
+    font-size: 14px;
+    color: #475569;
+    margin: 8px 0 16px;
+    line-height: 1.5;
+}
+
+.otp-phone-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f1f5f9;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 4px 0 16px;
+}
+
+.otp-edit-phone-btn {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.otp-edit-phone-btn:hover {
+    color: #1d4ed8;
+}
+
+.otp-input-field {
+    width: 100%;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.otp-input-field:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.dev-otp-box {
+    margin: 16px 0;
+    background: #ecfdf5;
+    border: 1.5px dashed #10b981;
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.dev-otp-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dev-otp-desc {
+    font-size: 13px;
+    color: #047857;
+    margin-bottom: 8px;
+}
+
+.dev-otp-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dev-otp-highlight {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #047857;
+    background: #d1fae5;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.dev-otp-autofill-btn {
+    background: #059669;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.dev-otp-autofill-btn:hover {
+    background: #047857;
+}
+
+.otp-resend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.otp-resend-link {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.otp-resend-link:disabled {
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.otp-resend-link:not(:disabled):hover {
+    text-decoration: underline;
+}

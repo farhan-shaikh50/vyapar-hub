@@ -1,0 +1,641 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.adminListingsPage {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4fa 0%, #e2e8f2 100%);
+}
+
+.adminListingsPage .nav {
+    background: white !important;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+
+.listingContent{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 90%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.listingForm {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+    width: 70%; 
+}
+
+.listingFormHeader,
+.listingDataHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.listingFormHeader span,
+.listingDataHeader span{
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.listingFormHeader h2,
+.listingDataHeader h2{
+    color: #0f172a;
+    font-size: 1.35rem;
+    margin-top: 0.2rem;
+}
+
+.cancelEditBtn{
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    font-weight: 800;
+    min-height: 40px;
+    padding: 0 0.9rem;
+}
+
+.cancelEditBtn:hover{
+    background: #e2e8f0;
+}
+
+.listingTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.listingTable tr {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.listingTable td:first-child{
+    width: 160px;
+    flex-shrink: 0;
+}
+
+.listingTable td:last-child{
+    width: 100%;
+    flex-shrink: 1;
+}
+
+.listingTable td {
+    display: block;
+    padding: 0;
+}
+
+.businessName,
+.businessOwner,
+.moNumber,
+.joinDate,
+.businessAddress,
+.state,
+.city,
+.businessDescription,
+.businessPrice,
+.businessTag,
+.businessHighlights,
+.businessAction,
+.ownerPassword,
+.ownerRePassword {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.businessInput,
+.ownerInput,
+.numberInput,
+.dateInput,
+.addressInput,
+.stateInput,
+.cityInput,
+.descriptionInput,
+.priceInput,
+.tagInput,
+.highlightsInput,
+.actionInput,
+.ownerPasswordInput {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.2s;
+    background: #f8fafc;
+}
+
+.descriptionInput{
+    min-height: 96px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.businessInput:focus,
+.ownerInput:focus,
+.numberInput:focus,
+.dateInput:focus,
+.addressInput:focus,
+.stateInput:focus,
+.cityInput:focus,
+.descriptionInput:focus,
+.priceInput:focus,
+.tagInput:focus,
+.highlightsInput:focus,
+.actionInput:focus,
+.ownerPasswordInput:focus {
+    border-color: rgb(45, 125, 61);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(45, 125, 61, 0.1);
+}
+
+.addListing{
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background-color: rgb(45, 125, 61);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.addListing:hover {
+    background-color: rgb(35, 105, 51);
+    transform: translateY(-2px);
+}
+
+.addNewCategoryBtn {
+    background: rgb(45, 125, 61);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.addNewCategoryBtn:hover {
+    background: rgb(35, 105, 51);
+}
+
+.noCategoriesMsg {
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Selected Categories Info */
+.selectedCategoriesInfo {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.categoriesSection {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.categoriesHeading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+.categoriesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.categorySquare {
+    background: white;
+    border-radius: 16px;
+    padding: 2.2rem 15px 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+    position: relative;
+    cursor: pointer;
+}
+
+.categorySquare:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.categorySquareImage {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.categorySquareName {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    word-break: break-word;
+}
+
+.categorySquare:hover{
+    opacity: 1;
+}
+
+/* Sirf selected category pe green border */
+.categorySquare.selected {
+    border: 2px solid rgb(45, 125, 61);
+}
+
+/* Selected checkmark ka logo */
+.selectedCheckmark {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: rgb(45, 125, 61);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Add Category Square */
+.addCategorySquare {
+    background: #f1f5f9;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+}
+
+.addCategoryIcon {
+    font-size: 40px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.addCategoryText {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Modal Styles */
+.categoryModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.categoryModalContent {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.categoryModalContent h3 {
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.categoryModalImageUpload {
+    margin-bottom: 20px;
+}
+
+.categoryModalPreview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 10px;
+}
+
+.categoryModalPlaceholder {
+    width: 120px;
+    height: 120px;
+    background: #e2e8f0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    margin: 0 auto 10px;
+}
+
+.categoryModalUploadBtn {
+    background: rgb(45, 125, 61);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.categoryModalInput {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.categoryModalInput:focus {
+    border-color: rgb(45, 125, 61);
+}
+
+.categoryModalButtons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.categoryModalCancel {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.categoryModalAdd {
+    background: rgb(45, 125, 61);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.listingFormData {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+    margin-top: 2rem;
+    overflow-x: auto;
+    padding: 1.25rem;
+    width: 100%;
+}
+
+.deleteCategoryBtn{
+    position: absolute;
+    right: 0.55rem;
+    top: 0.55rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #b91c1c;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 900;
+    min-height: 24px;
+    padding: 0 0.55rem;
+}
+
+.deleteCategoryBtn:hover{
+    background: #fecaca;
+}
+
+.listingDataHeader{
+    align-items: flex-end;
+    margin-bottom: 1rem;
+}
+
+.listingDataHeader strong{
+    background: #ecfdf5;
+    border-radius: 999px;
+    color: #166534;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.75rem;
+}
+
+.listingTableFormaData {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #334155;
+    min-width: 980px;
+}
+
+.listingTableFormaData th,
+.listingTableFormaData td{
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.9rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.listingTableFormaData th{
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.listingTableFormaData th:first-child{
+    border-top-left-radius: 8px;
+}
+
+.listingTableFormaData th:last-child{
+    border-top-right-radius: 8px;
+}
+
+.listingTableFormaData tbody tr{
+    transition: background 0.18s ease;
+}
+
+.listingTableFormaData tbody tr:hover{
+    background: #f8fafc;
+}
+
+.listingTableFormaData tbody tr.editingRow{
+    background: #fff7ed;
+}
+
+.businessCell{
+    display: grid;
+    gap: 0.25rem;
+    min-width: 160px;
+}
+
+.businessCell strong{
+    color: #0f172a;
+}
+
+.businessCell span{
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.addressCell{
+    max-width: 240px;
+    white-space: normal;
+}
+
+.categoryBadge{
+    display: inline-flex;
+    align-items: center;
+    background: #eef2ff;
+    border-radius: 999px;
+    color: #3730a3;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 0.35rem 0.65rem;
+    white-space: nowrap;
+}
+
+.passwordStatusBadge{
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #166534;
+    font-size: 0.82rem;
+    font-weight: 900;
+    padding: 0.35rem 0.65rem;
+    white-space: nowrap;
+}
+
+.tableActions{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.editListingBtn,
+.deleteListingBtn{
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 0 0.75rem;
+}
+
+.editListingBtn{
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.deleteListingBtn{
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.editListingBtn:hover{
+    background: #bae6fd;
+}
+
+.deleteListingBtn:hover{
+    background: #fecaca;
+}
+
+.emptyListingsCell{
+    color: #64748b;
+    font-weight: 800;
+    height: 90px;
+    text-align: center !important;
+}
+
+@media (max-width: 980px) {
+    .listingForm{
+        width: 100%;
+    }
+
+    .listingTable tr{
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .listingTable td:first-child{
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .listingContent{
+        max-width: 100%;
+        padding: 0 0.75rem;
+    }
+
+    .listingForm,
+    .listingFormData{
+        padding: 1rem;
+    }
+
+    .listingFormHeader,
+    .listingDataHeader{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.requiredStar {
+    color: #ef4444;
+    font-weight: bold;
+    margin-left: 3px;
+}
+
+.customCityInput {
+    margin-top: 0.6rem;
+}
+
+select.stateInput,
+select.cityInput {
+    cursor: pointer;
+}

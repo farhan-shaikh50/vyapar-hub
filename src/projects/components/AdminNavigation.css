@@ -1,0 +1,58 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.adminListingsPage .nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+    width: 100%;
+    flex-wrap: wrap;
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.adminListingsPage {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4fa 0%, #e2e8f2 100%);
+}
+
+.navigateHomeBtn,
+.navigateDashBoardBtn,
+.navigateListingsBtn,
+.usersPageBtn,
+.adminLogoutBtn {
+    border: none;
+    background-color: white;
+    padding: 0.5rem 1rem;
+    font-size: clamp(14px, 4vw, 16px);
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.navigateHomeBtn:hover,
+.navigateDashBoardBtn:hover,
+.navigateListingsBtn:hover,
+.usersPageBtn:hover,
+.adminLogoutBtn:hover {
+    background-color: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+.navigateHomeBtn.active,
+.navigateDashBoardBtn.active,
+.navigateListingsBtn.active,
+.usersPageBtn.active {
+    background-color: #e5e7eb;
+}
