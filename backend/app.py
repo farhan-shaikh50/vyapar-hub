@@ -429,17 +429,6 @@ def register():
     if not password or len(password) < 6:
         return jsonify({"error": "Password must be at least 6 characters"}), 400
 
-    # Prevent fake registrations: Require valid OTP verification
-    if otp:
-        ok, msg = verify_otp_code(phone, otp, purpose="register")
-        if not ok:
-            return jsonify({"error": msg}), 400
-    else:
-        if not is_phone_verified(phone, purpose="register"):
-            return jsonify({"error": "Mobile number must be verified with OTP before registering."}), 400
-
-    consume_phone_verification(phone, purpose="register")
-
     now            = datetime.now()
     user_id        = f"customer-{phone}"
     joined_on      = now.strftime("%d %b %Y")
